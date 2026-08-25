@@ -1,0 +1,1444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOTECRAFT — Build Your Second Brain</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?
+
+family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 
+
+================================
+         APP
+    ================================= -->
+
+    <div class="app">
+
+        <!-- ================================
+             SIDEBAR
+        ================================= -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Logo -->
+            <div class="logo-container">
+
+                <div class="logo-icon">
+
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+
+                <div class="logo-text">
+                    <h1>NOTECRAFT</h1>
+                    <span>Build your second brain.</span>
+                </div>
+
+                <button class="close-sidebar" id="closeSidebar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <!-- Main Navigation -->
+            <nav class="main-navigation">
+
+                <a href="#" class="nav-item active" data-section="home">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+
+                <a href="#" class="nav-item" data-section="notes">
+                    <i class="fa-regular fa-note-sticky"></i>
+                    <span>All Notes</span>
+                    <span class="nav-count" id="allNotesCount">0</span>
+                </a>
+
+                <a href="#" class="nav-item" data-section="pinned">
+                    <i class="fa-solid fa-thumbtack"></i>
+                    <span>Pinned</span>
+
+                </a>
+
+                <a href="#" class="nav-item" data-section="favorites">
+                    <i class="fa-regular fa-star"></i>
+                    <span>Favorites</span>
+                </a>
+
+                <a href="#" class="nav-item" data-section="ideas">
+                    <i class="fa-regular fa-lightbulb"></i>
+                    <span>Ideas</span>
+                </a>
+
+                <a href="#" class="nav-item" data-section="resources">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Resources</span>
+                </a>
+
+
+                <a href="#" class="nav-item" data-section="code">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Code</span>
+                </a>
+
+                <a href="#" class="nav-item" data-section="archive">
+                    <i class="fa-solid fa-box-archive"></i>
+                    <span>Archive</span>
+                </a>
+
+                <a href="#" class="nav-item" data-section="trash">
+                    <i class="fa-regular fa-trash-can"></i>
+                    <span>Trash</span>
+                </a>
+
+            </nav>
+
+
+            <!-- Divider -->
+            <div class="sidebar-divider"></div>
+
+
+            <!-- Tags -->
+            <div class="tags-section">
+
+                <div class="section-title-row">
+
+                    <h3>TAGS</h3>
+
+                    <button class="add-tag-btn" id="addTagBtn">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="tags-list" id="tagsList">
+
+                    <!-- JavaScript will generate tags -->
+
+                </div>
+
+            </div>
+
+
+            <!-- Sidebar Bottom -->
+            <div class="sidebar-bottom">
+
+                <button class="sidebar-setting">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </button>
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- ================================
+             MAIN AREA
+        ================================= -->
+
+        <main class="main-content">
+
+            <!-- ================================
+                 HEADER
+            ================================= -->
+
+            <header class="top-header">
+
+
+                <!-- Mobile Menu -->
+                <button class="mobile-menu-btn" id="openSidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+
+                <!-- Mobile Logo -->
+                <div class="mobile-logo">
+
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <span>NOTECRAFT</span>
+
+                </div>
+
+                <!-- Search -->
+                <div class="search-container">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search your notes..."
+                    >
+
+                    <span class="search-shortcut">
+                        Ctrl + K
+                    </span>
+
+                </div>
+
+
+                <!-- Header Actions -->
+
+                <div class="header-actions">
+
+                    <button
+                        class="header-icon-btn"
+                        id="themeToggle"
+                        aria-label="Toggle theme"
+                    >
+                        <i class="fa-regular fa-moon"></i>
+                    </button>
+
+                    <button
+                        class="header-icon-btn notification-btn"
+                        aria-label="Notifications"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+
+
+                    <div class="user-avatar">
+                        <span>N</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ================================
+                 PAGE CONTENT
+            ================================= -->
+
+            <div class="page-content">
+
+
+                <!-- 
+
+================================
+                     WELCOME SECTION
+                ================================= -->
+
+                <section class="welcome-section">
+
+                    <div class="welcome-text">
+
+                        <span class="welcome-label">
+                            YOUR KNOWLEDGE SPACE
+                        </span>
+
+                        <h2>
+                            Good evening, Noura
+                            <span class="wave">👋</span>
+                        </h2>
+
+
+                        <p>
+                            What's on your mind today?
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ================================
+                     QUICK CAPTURE
+                ================================= -->
+
+                <section class="quick-capture-section">
+
+                    <div class="quick-capture">
+
+                        <div class="quick-capture-header">
+
+                            <div class="capture-icon">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                            </div>
+
+                            <span>Quick Capture</span>
+
+                        </div>
+
+
+                        <textarea
+                            id="quickCaptureInput"
+                            placeholder="Capture a thought before it disappears..."
+                            rows="2"
+
+                        ></textarea>
+
+
+                        <div class="quick-capture-footer">
+
+                            <!-- Note Types -->
+
+                            <div class="note-types">
+
+                                <button
+                                    class="note-type-btn active"
+                                    data-type="note"
+                                >
+                                    <i class="fa-regular fa-note-sticky"></i>
+                                    <span>Note</span>
+                                </button>
+
+                                <button
+
+                                    class="note-type-btn"
+                                    data-type="idea"
+                                >
+                                    <i class="fa-regular fa-lightbulb"></i>
+                                    <span>Idea</span>
+                                </button>
+
+                                <button
+                                    class="note-type-btn"
+                                    data-type="code"
+                                >
+                                    <i class="fa-solid fa-code"></i>
+                                    <span>Code</span>
+                                </button>
+
+                                <button
+                                    class="note-type-btn"
+                                    data-type="resource"
+                                >
+
+                                    <i class="fa-solid fa-link"></i>
+                                    <span>Resource</span>
+                                </button>
+
+                                <button
+                                    class="note-type-btn"
+                                    data-type="quote"
+                                >
+                                    <i class="fa-solid fa-quote-left"></i>
+                                    <span>Quote</span>
+                                </button>
+
+                            </div>
+
+
+                            <!-- Capture Button -->
+
+                            <button
+
+                                class="primary-btn capture-btn"
+                                id="quickCaptureBtn"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                Quick Capture
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Rediscover -->
+
+                    <div class="rediscover-card">
+
+                        <div class="rediscover-icon">
+                            🎲
+                        </div>
+
+
+                        <span class="rediscover-label">
+                            REDISCOVER
+                        </span>
+
+                        <h3>
+                            Revisit something
+                            you saved before.
+                        </h3>
+
+                        <button
+                            class="rediscover-btn"
+                            id="rediscoverBtn"
+                        >
+                            Surprise Me
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- ================================
+                     DASHBOARD GRID
+                ================================= -->
+
+                <div class="dashboard-layout">
+
+
+                    <!-- ================================
+                         NOTES AREA
+                    ================================= -->
+
+                    <div class="notes-area">
+
+
+                        <!-- ================================
+                             PINNED NOTES
+                        ================================= -->
+
+                        <section class="content-section">
+
+                            <div class="section-header">
+
+                                <div class="section-heading">
+
+                                    <span class="heading-icon pin-icon">
+
+                                        <i class="fa-solid fa-thumbtack"></i>
+                                    </span>
+
+                                    <div>
+                                        <h2>Pinned Notes</h2>
+                                        <p>Your most important thoughts.</p>
+                                    </div>
+
+                                </div>
+
+                                <button
+                                    class="view-all-btn"
+                                    data-section="pinned"
+                                >
+                                    View all
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+
+
+                            </div>
+
+
+                            <div
+                                class="notes-grid"
+                                id="pinnedNotesContainer"
+                            >
+
+                                <!-- Notes generated by JavaScript -->
+
+                            </div>
+
+
+                            <!-- Empty State -->
+
+                            <div
+                                class="empty-state hidden"
+
+                                id="pinnedEmptyState"
+                            >
+
+                                <div class="empty-icon">
+                                    <i class="fa-solid fa-thumbtack"></i>
+                                </div>
+
+                                <h3>No pinned notes</h3>
+
+                                <p>
+                                    Pin important notes to keep them here.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+                        <!-- ================================
+                             RECENTLY EDITED
+                        ================================= -->
+
+                        <section class="content-section">
+
+                            <div class="section-header">
+
+                                <div class="section-heading">
+
+                                    <span class="heading-icon recent-icon">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                    </span>
+
+
+                                    <div>
+                                        <h2>Recently Edited</h2>
+                                        <p>Notes you've worked on lately.</p>
+                                    </div>
+
+                                </div>
+
+                                <button
+                                    class="view-all-btn"
+                                    data-section="notes"
+                                >
+                                    View all
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+
+                            </div>
+
+
+                            <div
+                                class="recent-notes-list"
+                                id="recentNotesContainer"
+                            >
+
+                                <!-- Generated by JavaScript -->
+
+                            </div>
+
+
+                            <div
+                                class="empty-state hidden"
+                                id="recentEmptyState"
+                            >
+
+                                <div class="empty-icon">
+                                    <i class="fa-regular fa-
+
+clock"></i>
+                                </div>
+
+                                <h3>No recently edited notes</h3>
+
+                                <p>
+                                    Your recently edited notes will appear here.
+                                </p>
+
+                            </div>
+
+                        </section>
+
+
+                    </div>
+
+
+                    <!-- ================================
+
+                         KNOWLEDGE SIDEBAR
+                    ================================= -->
+
+                    <aside class="knowledge-sidebar">
+
+
+                        <!-- ================================
+                             KNOWLEDGE STATS
+                        ================================= -->
+
+                        <section class="stats-card">
+
+                            <div class="card-header">
+
+                                <div>
+
+                                    <span class="card-label">
+                                        YOUR KNOWLEDGE
+                                    </span>
+
+                                    <h3>Knowledge Stats</h3>
+                                </div>
+
+                                <i class="fa-solid fa-chart-simple"></i>
+
+                            </div>
+
+
+                            <div class="stats-list">
+
+
+                                <div class="stat-item">
+
+                                    <div class="stat-icon 
+
+notes-stat">
+                                        <i class="fa-regular fa-note-sticky"></i>
+                                    </div>
+
+                                    <div class="stat-info">
+
+                                        <strong id="totalNotesStat">
+                                            0
+                                        </strong>
+
+                                        <span>Total Notes</span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="stat-item">
+
+
+                                    <div class="stat-icon ideas-stat">
+                                        <i class="fa-regular fa-lightbulb"></i>
+                                    </div>
+
+                                    <div class="stat-info">
+
+                                        <strong id="totalIdeasStat">
+                                            0
+                                        </strong>
+
+                                        <span>Ideas</span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="stat-item">
+
+                                    <div class="stat-icon resources-stat">
+                                        <i class="fa-solid fa-link"></i>
+                                    </div>
+
+                                    <div class="stat-info">
+
+                                        <strong id="totalResourcesStat">
+                                            0
+                                        </strong>
+
+                                        <span>Resources</span>
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="stat-item">
+
+                                    <div class="stat-icon code-stat">
+                                        <i class="fa-solid fa-code"></i>
+                                    </div>
+
+                                    <div class="stat-info">
+
+                                        <strong id="totalCodeStat">
+                                            0
+                                        </strong>
+
+                                        <span>Code Notes</span>
+
+                                    </div>
+
+
+                                </div>
+
+
+                                <div class="stat-item">
+
+                                    <div class="stat-icon study-stat">
+                                        <i class="fa-solid fa-book-open"></i>
+                                    </div>
+
+                                    <div class="stat-info">
+
+                                        <strong id="totalStudyStat">
+                                            0
+                                        </strong>
+
+                                        <span>Study Notes</span>
+
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- ================================
+                             MOST USED TAGS
+                        ================================= -->
+
+                        <section class="most-used-tags-card">
+
+                            <div class="card-header">
+
+                                <div>
+                                    <span class="card-label">
+                                        ORGANIZATION
+                                    </span>
+
+                                    <h3>Most Used Tags</h3>
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                class="most-used-tags"
+                                id="mostUsedTags"
+                            >
+
+                                <!-- Generated by 
+
+JavaScript -->
+
+                            </div>
+
+                        </section>
+
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================================
+         MOBILE BOTTOM NAVIGATION
+
+    ================================= -->
+
+    <nav class="mobile-bottom-nav">
+
+        <button
+            class="mobile-nav-item active"
+            data-section="home"
+        >
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </button>
+
+        <button
+            class="mobile-nav-item"
+            data-section="notes"
+        >
+            <i class="fa-regular fa-note-sticky"></i>
+            <span>Notes</span>
+
+        </button>
+
+        <button
+            class="mobile-add-btn"
+            id="mobileAddNote"
+        >
+            <i class="fa-solid fa-plus"></i>
+        </button>
+
+        <button
+            class="mobile-nav-item"
+            data-action="search"
+        >
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Search</span>
+        </button>
+
+        <button
+            class="mobile-nav-item"
+            data-action="tags"
+
+        >
+            <i class="fa-solid fa-hashtag"></i>
+            <span>Tags</span>
+        </button>
+
+    </nav>
+
+
+    <!-- =================================================
+         CREATE / EDIT NOTE MODAL
+    ================================================== -->
+
+    <div
+        class="modal-overlay hidden"
+        id="noteModal"
+    >
+
+        <div class="note-modal">
+
+            <!-- Modal Header -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <span class="modal-eyebrow">
+                        CREATE YOUR THOUGHT
+                    </span>
+
+                    <h2 id="modalTitle">
+                        Create a new note
+                    </h2>
+
+                </div>
+
+                <button
+                    class="modal-close"
+                    id="closeNoteModal"
+
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <!-- Note Form -->
+
+            <form id="noteForm">
+
+
+                <!-- Note Type -->
+
+                <div class="form-group">
+
+                    <label for="noteType">
+                        Note Type
+                    </label>
+
+                    <div class="type-selector">
+
+                        <button
+                            type="button"
+                            class="type-option active"
+                            data-type="note"
+                        >
+                            <i class="fa-regular fa-note-sticky"></i>
+                            Note
+                        </button>
+
+                        <button
+                            type="button"
+                            class="type-option"
+                            data-type="idea"
+                        >
+                            <i class="fa-regular fa-lightbulb"></i>
+                            Idea
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="type-option"
+                            data-type="resource"
+                        >
+                            <i class="fa-solid fa-link"></i>
+                            Resource
+                        </button>
+
+                        <button
+                            type="button"
+                            class="type-option"
+                            data-type="code"
+                        >
+                            <i class="fa-solid fa-code"></i>
+                            Code
+                        </button>
+
+                        <button
+                            type="button"
+                            class="type-option"
+                            data-type="quote"
+                        >
+                            <i class="fa-solid fa-quote-left"></i>
+                            Quote
+                        </button>
+
+                    </div>
+
+                    <input
+                        type="hidden"
+                        id="noteType"
+                        value="note"
+                    >
+
+                </div>
+
+                <!-- Title -->
+
+                <div class="form-group">
+
+                    <label for="noteTitle">
+                        Title
+                    </label>
+
+                    <input
+                        type="text"
+                        id="noteTitle"
+                        placeholder="Give your note a meaningful title..."
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Content -->
+
+                <div class="form-group">
+
+                    <div class="label-with-counter">
+
+                        <label for="noteContent">
+                            Content
+                        </label>
+
+                        <span id="characterCounter">
+                            0 characters
+                        </span>
+
+                    </div>
+
+                    <textarea
+                        id="noteContent"
+                        rows="8"
+                        placeholder="Write your thoughts..."
+
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Category -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="noteCategory">
+                            Category
+                        </label>
+
+                        <select id="noteCategory">
+
+                            <option value="Personal">
+                                Personal
+                            </option>
+
+
+                            <option value="Study">
+                                Study
+                            </option>
+
+                            <option value="Programming">
+                                Programming
+                            </option>
+
+                            <option value="Ideas">
+                                Ideas
+                            </option>
+
+                            <option value="Work">
+                                Work
+                            </option>
+
+                            <option value="Resources">
+                                Resources
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Color -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Note Color
+                        </label>
+
+                        <div class="color-selector">
+
+                            <button
+                                type="button"
+                                class="color-option active"
+
+                                data-color="yellow"
+                                aria-label="Yellow"
+                            ></button>
+
+                            <button
+                                type="button"
+                                class="color-option"
+                                data-color="green"
+                                aria-label="Green"
+                            ></button>
+
+                            <button
+                                type="button"
+                                class="color-option"
+                                data-color="blue"
+                                aria-label="Blue"
+                            ></button>
+
+                            <button
+                                type="button"
+                                class="color-option"
+
+                                data-color="purple"
+                                aria-label="Purple"
+                            ></button>
+
+                            <button
+                                type="button"
+                                class="color-option"
+                                data-color="pink"
+                                aria-label="Pink"
+                            ></button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Tags -->
+
+                <div class="form-group">
+
+
+                    <label for="noteTags">
+                        Tags
+                    </label>
+
+                    <input
+                        type="text"
+                        id="noteTags"
+                        placeholder="javascript, frontend, ideas..."
+                    >
+
+                    <small>
+                        Separate tags with commas.
+                    </small>
+
+                </div>
+
+
+                <!-- Modal Actions -->
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelNote"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        <i class="fa-solid fa-check"></i>
+                        <span id="saveNoteText">
+                            Save Note
+                        </span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         NOTE DETAILS MODAL
+    ================================================== -->
+
+    <div
+        class="modal-overlay hidden"
+        id="detailsModal"
+    >
+
+
+        <div class="details-modal">
+
+            <div class="details-header">
+
+                <button
+                    class="back-btn"
+                    id="closeDetailsModal"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back
+                </button>
+
+                <div class="details-actions">
+
+                    <button
+                        class="icon-action-btn"
+                        id="detailsPinBtn"
+                        title="Pin"
+                    >
+
+                        <i class="fa-solid fa-thumbtack"></i>
+                    </button>
+
+                    <button
+                        class="icon-action-btn"
+                        id="detailsFavoriteBtn"
+                        title="Favorite"
+                    >
+                        <i class="fa-regular fa-star"></i>
+                    </button>
+
+                    <button
+                        class="icon-action-btn"
+                        id="detailsEditBtn"
+                        title="Edit"
+                    >
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+            <div class="details-content">
+
+                <!-- Note Content -->
+
+                <article class="note-details">
+
+                    <div class="details-meta">
+
+                        <span
+                            class="note-type-badge"
+                            id="detailsType"
+                        >
+                            Note
+                        </span>
+
+                        <span id="detailsDate">
+                            Today
+                        </span>
+
+                    </div>
+
+
+                    <h1 id="detailsTitle">
+                        JavaScript Objects
+                    </h1>
+
+
+                    <div
+                        class="details-tags"
+                        id="detailsTags"
+                    >
+                    </div>
+
+
+                    <div
+                        class="details-body"
+
+                        id="detailsBody"
+                    >
+                    </div>
+
+
+                    <!-- Word Counter -->
+
+                    <div class="details-footer">
+
+                        <span id="detailsWordCount">
+                            0 words
+                        </span>
+
+                        <span id="detailsCharacterCount">
+                            0 characters
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Related Notes -->
+
+                <aside class="related-notes-panel">
+
+                    <div class="related-header">
+
+                        <div>
+
+                            <span class="card-label">
+                                KNOWLEDGE GRAPH
+                            </span>
+
+                            <h3>Connected Notes</h3>
+
+                        </div>
+
+                        <span
+                            class="related-count"
+                            id="relatedCount"
+                        >
+                            0 related
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="related-notes-list"
+                        id="relatedNotesContainer"
+                    >
+
+                        <!-- Related Notes generated by JS -->
+
+                    </div>
+
+                </aside>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         REDISCOVER MODAL
+    ================================================== -->
+
+    <div
+        class="modal-overlay hidden"
+        id="rediscoverModal"
+    >
+
+        <div class="rediscover-modal">
+
+            <button
+                class="modal-close"
+                id="closeRediscover"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="rediscover-big-icon">
+                🎲
+            </div>
+
+            <span class="modal-eyebrow">
+                REDISCOVER
+            </span>
+
+            <h2>
+                Something from your past
+            </h2>
+
+            <p>
+                Here's a thought you saved before.
+            </p>
+
+
+            <div
+                class="rediscovered-note"
+                id="rediscoveredNote"
+            >
+
+                <!-- Random note generated here -->
+
+            </div>
+
+
+            <button
+                class="primary-btn"
+                id="anotherNoteBtn"
+            >
+
+                <i class="fa-solid fa-shuffle"></i>
+                Show Another
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         TOAST NOTIFICATION
+    ================================================== -->
+
+    <div
+        class="toast-container"
+        id="toastContainer"
+    >
+
+
+        <!-- JavaScript will create notifications -->
+
+    </div>
+
+
+    <!-- =================================================
+         COMMAND PALETTE
+    ================================================== -->
+
+    <div
+        class="command-overlay hidden"
+        id="commandPalette"
+    >
+
+        <div class="command-palette">
+
+
+            <div class="command-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="commandInput"
+                    placeholder="What do you want to do?"
+                >
+
+                <kbd>ESC</kbd>
+
+            </div>
+
+
+            <div class="command-list">
+
+                <button
+
+                    class="command-item"
+                    data-command="create"
+                >
+                    <span class="command-icon">
+                        <i class="fa-solid fa-plus"></i>
+                    </span>
+
+                    <div>
+                        <strong>Create Note</strong>
+                        <small>Capture a new thought</small>
+                    </div>
+
+                    <kbd>N</kbd>
+                </button>
+
+
+                <button
+                    class="command-item"
+
+                    data-command="search"
+                >
+                    <span class="command-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+
+                    <div>
+                        <strong>Search Notes</strong>
+                        <small>Find anything in your knowledge</small>
+                    </div>
+                </button>
+
+
+                <button
+                    class="command-item"
+                    data-command="pinned"
+                >
+                    <span class="command-icon">
+
+                        <i class="fa-solid fa-thumbtack"></i>
+                    </span>
+
+                    <div>
+                        <strong>View Pinned</strong>
+                        <small>Open your important notes</small>
+                    </div>
+                </button>
+
+
+                <button
+                    class="command-item"
+                    data-command="random"
+                >
+                    <span class="command-icon">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </span>
+
+
+                    <div>
+                        <strong>Rediscover</strong>
+                        <small>Find an old thought</small>
+                    </div>
+                </button>
+
+
+                <button
+                    class="command-item"
+                    data-command="theme"
+                >
+                    <span class="command-icon">
+                        <i class="fa-regular fa-moon"></i>
+                    </span>
+
+                    <div>
+                        <strong>Toggle Theme</
+
+strong>
+                        <small>Switch appearance</small>
+                    </div>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
